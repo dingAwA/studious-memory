@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>儿童英语学习乐园</title>
+<style>
+:root{
+  --blue:#2f7cf6; --blue-d:#1d5fd6; --teal:#14b8a6; --green:#2ec48f;
+  --yellow:#ffc94d; --orange:#ff8a5c; --pink:#ff7eb6; --purple:#8b7cf6;
+  --bg:#f0f7ff; --card:#ffffff; --ink:#22344d; --muted:#6b7f99;
+  --shadow:0 6px 22px rgba(47,124,246,.10);
+  --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,-apple-system,sans-serif;
+  background:linear-gradient(180deg,#eaf4ff 0%,var(--bg) 320px);
+  color:var(--ink); min-height:100vh;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input{font-family:inherit}
+
+/* ========== 顶栏 ========== */
+.hero{
+  background:linear-gradient(120deg,var(--blue) 0%,var(--teal) 100%);
+  color:#fff; padding:26px 20px 64px; text-align:center; position:relative; overflow:hidden;
+}
+.hero::before,.hero::after{
+  content:""; position:absolute; border-radius:50%; background:rgba(255,255,255,.14);
+}
+.hero::before{width:180px;height:180px;top:-70px;left:-40px}
+.hero::after{width:120px;height:120px;bottom:-50px;right:6%}
+.hero h1{font-size:26px;letter-spacing:1px;position:relative;z-index:1}
+.hero p{margin-top:8px;font-size:14px;opacity:.92;position:relative;z-index:1}
+
+/* ========== 导航 ========== */
+.nav{
+  position:sticky;top:0;z-index:50;margin:-38px auto 0;max-width:960px;padding:0 14px;
+}
+.nav-inner{
+  background:#fff;border-radius:18px;box-shadow:var(--shadow);
+  display:flex;justify-content:space-between;padding:6px;gap:2px;
+}
+.nav button{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:9px 2px;border-radius:13px;font-size:12px;color:var(--muted);
+  transition:background .18s,color .18s;min-width:0;
+}
+.nav button .ico{font-size:19px;line-height:1.1}
+.nav button.active{background:linear-gradient(120deg,var(--blue),var(--teal));color:#fff;font-weight:600}
+.nav button:not(.active):hover{background:#eef5ff;color:var(--blue)}
+
+/* ========== 主体 ========== */
+main{max-width:960px;margin:0 auto;padding:22px 16px 90px}
+.view{display:none;animation:fadeUp .3s ease}
+.view.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.sec-title{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:700;margin:4px 2px 14px}
+.sec-title .bar{width:6px;height:20px;border-radius:3px;background:linear-gradient(180deg,var(--blue),var(--teal))}
+
+/* ========== 首页 ========== */
+.greet{font-size:21px;font-weight:800;margin:2px 2px 4px}
+.greet-sub{color:var(--muted);font-size:13px;margin:0 2px 16px}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.stat{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 10px;text-align:center}
+.stat .num{font-size:24px;font-weight:800;color:var(--blue)}
+.stat .num.g{color:var(--green)} .stat .num.o{color:var(--orange)} .stat .num.p{color:var(--purple)}
+.stat .lbl{font-size:12px;color:var(--muted);margin-top:4px}
+.mod-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.mod{
+  background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:20px 18px;display:flex;align-items:center;gap:14px;text-align:left;
+  transition:transform .18s,box-shadow .18s;border:2px solid transparent;width:100%;
+}
+.mod:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(47,124,246,.16)}
+.mod .m-ico{
+  width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+  font-size:28px;flex-shrink:0;
+}
+.mod .m-t{font-size:16px;font-weight:700}
+.mod .m-d{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.5}
+.bg-blue{background:#e3efff}.bg-green{background:#def7ec}.bg-yellow{background:#fff3d6}
+.bg-pink{background:#ffe4ef}.bg-purple{background:#eae6ff}.bg-teal{background:#d9f6f2}
+.tip-banner{
+  margin-top:18px;background:linear-gradient(120deg,#fff8e6,#ffefd0);
+  border-radius:var(--radius);padding:14px 18px;font-size:13px;color:#8a6a1f;
+  display:flex;gap:10px;align-items:center;box-shadow:var(--shadow);
+}
+
+/* ========== 单词卡片 ========== */
+.theme-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
+.theme-tabs::-webkit-scrollbar{display:none}
+.theme-tabs button{
+  flex-shrink:0;padding:8px 15px;border-radius:999px;background:#fff;box-shadow:var(--shadow);
+  font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center;transition:.18s;
+}
+.theme-tabs button.active{background:linear-gradient(120deg,var(--blue),var(--teal));color:#fff;font-weight:600}
+.flash-wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+.flashcard{perspective:1200px;width:100%;max-width:380px;height:250px;cursor:pointer}
+.fc-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,.2,.2,1)}
+.flashcard.flipped .fc-inner{transform:rotateY(180deg)}
+.fc-face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;padding:20px;box-shadow:var(--shadow);
+}
+.fc-front{background:linear-gradient(150deg,#ffffff,#eef6ff)}
+.fc-back{background:linear-gradient(150deg,#eafcf4,#ffffff);transform:rotateY(180deg)}
+.fc-emoji{font-size:64px;line-height:1}
+.fc-en{font-size:30px;font-weight:800;letter-spacing:.5px}
+.fc-zh{font-size:22px;font-weight:700;color:var(--green)}
+.fc-ex{font-size:14px;color:var(--muted);text-align:center;line-height:1.5}
+.fc-hint{font-size:12px;color:#9db0c7;position:absolute;bottom:12px}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn{
+  padding:11px 22px;border-radius:999px;font-size:14px;font-weight:600;
+  background:#fff;box-shadow:var(--shadow);color:var(--ink);transition:.18s;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:linear-gradient(120deg,var(--blue),var(--teal));color:#fff}
+.btn.green{background:linear-gradient(120deg,var(--green),var(--teal));color:#fff}
+.btn.yellow{background:linear-gradient(120deg,#ffcf5e,#ffb547);color:#6b4d00}
+.btn.ghost{box-shadow:none;background:#eef4fd;color:var(--blue)}
+.btn.done{background:#e8f9f0;color:var(--green);box-shadow:none}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.chip{
+  padding:7px 12px;border-radius:999px;background:#fff;box-shadow:var(--shadow);
+  font-size:13px;display:flex;gap:5px;align-items:center;transition:.15s;border:2px solid transparent;
+}
+.chip.cur{border-color:var(--blue);background:#eaf2ff;font-weight:700}
+.chip .star{color:#e3e9f2;font-size:12px}
+.chip .star.on{color:var(--yellow)}
+.word-progress{font-size:13px;color:var(--muted)}
+
+/* ========== 拼写 ========== */
+.spell-top{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.spell-card{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.spell-emoji{font-size:58px;line-height:1}
+.spell-zh{font-size:22px;font-weight:800}
+.blank-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.blank{
+  width:40px;height:48px;border-radius:12px;background:#f2f7ff;border:2px dashed #bcd3f5;
+  display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:var(--blue);
+  text-transform:lowercase;
+}
+.blank.ok{border:2px solid var(--green);background:#e9faf2;color:var(--green)}
+.blank.no{border:2px solid #ff8a8a;background:#fff0f0;color:#e05252}
+.spell-input{
+  width:100%;max-width:320px;padding:13px 16px;border-radius:14px;border:2px solid #cfe0fa;
+  font-size:18px;text-align:center;letter-spacing:2px;outline:none;transition:.18s;background:#fbfdff;
+}
+.spell-input:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(47,124,246,.12)}
+.feedback{font-size:15px;font-weight:700;min-height:24px}
+.feedback.good{color:var(--green)} .feedback.bad{color:#e05252}
+.spell-stat{font-size:13px;color:var(--muted)}
+
+/* ========== 闯关 ========== */
+.quiz-intro{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.quiz-intro .big{font-size:64px}
+.quiz-intro h3{font-size:20px}
+.quiz-intro p{color:var(--muted);font-size:14px;line-height:1.7;max-width:420px}
+.quiz-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-size:13px;color:var(--muted)}
+.qbar{height:8px;background:#e8f0fc;border-radius:4px;overflow:hidden;margin-bottom:18px}
+.qbar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--teal));border-radius:4px;transition:width .3s}
+.q-prompt{
+  background:#f6faff;border-radius:18px;padding:24px;text-align:center;margin-bottom:16px;min-height:110px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+}
+.q-prompt .q-emoji{font-size:52px;line-height:1}
+.q-prompt .q-text{font-size:22px;font-weight:800}
+.q-prompt .q-sub{font-size:13px;color:var(--muted)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{
+  padding:15px 12px;border-radius:14px;background:#fff;box-shadow:var(--shadow);
+  font-size:16px;font-weight:600;text-align:center;border:2px solid transparent;transition:.15s;
+}
+.opt:hover{border-color:var(--blue);transform:translateY(-2px)}
+.opt.right{background:#e9faf2;border-color:var(--green);color:var(--green)}
+.opt.wrong{background:#fff0f0;border-color:#ff9c9c;color:#e05252}
+.opt.dim{opacity:.55}
+.result-box{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:10px 0}
+.stars{font-size:44px;letter-spacing:6px}
+.score-line{font-size:26px;font-weight:800;color:var(--blue)}
+.result-msg{color:var(--muted);font-size:14px}
+
+/* ========== 语法 ========== */
+.g-item{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden}
+.g-head{
+  width:100%;display:flex;align-items:center;gap:12px;padding:16px 18px;text-align:left;
+  font-size:15px;font-weight:700;
+}
+.g-head .g-ico{font-size:24px}
+.g-head .g-arrow{margin-left:auto;color:var(--muted);transition:transform .25s;font-size:13px}
+.g-item.open .g-arrow{transform:rotate(180deg)}
+.g-body{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.g-item.open .g-body{max-height:600px}
+.g-inner{padding:0 18px 18px;border-top:1px dashed #e4edfa;padding-top:14px}
+.g-rule{font-size:14px;line-height:1.8;color:var(--ink)}
+.g-exs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.g-ex{background:#eef6ff;color:var(--blue-d);border-radius:10px;padding:7px 12px;font-size:13px;font-weight:600}
+.g-tip{
+  background:#fff8e6;color:#8a6a1f;border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.6;
+}
+
+/* ========== 每日一句 ========== */
+.daily-card{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:30px 20px}
+.daily-date{font-size:13px;color:var(--muted);background:#eef5ff;border-radius:999px;padding:6px 16px}
+.daily-en{font-size:26px;font-weight:800;line-height:1.4;color:var(--ink)}
+.daily-zh{font-size:17px;color:var(--teal);font-weight:700}
+.daily-scene{font-size:13px;color:var(--muted);background:#f4f8fd;border-radius:999px;padding:6px 16px}
+
+/* ========== 通用 ========== */
+.empty-tip{text-align:center;color:var(--muted);font-size:14px;padding:30px 0}
+.toast{
+  position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(20px);
+  background:#2c3e57;color:#fff;padding:11px 22px;border-radius:999px;font-size:14px;
+  opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.2);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{text-align:center;color:#9db0c7;font-size:12px;padding:26px 16px 34px;line-height:1.8}
+
+@media (max-width:720px){
+  .hero{padding:20px 16px 60px}
+  .hero h1{font-size:21px}
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+  .mod-grid{grid-template-columns:1fr}
+  main{padding:18px 12px 110px}
+  .nav{position:fixed;top:auto;bottom:10px;left:0;right:0;margin:0;padding:0 12px}
+  .nav-inner{border-radius:20px}
+  body{padding-bottom:0}
+  .flashcard{height:230px}
+  .opts{grid-template-columns:1fr}
+  footer{padding-bottom:110px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>🌈 儿童英语学习乐园</h1>
+  <p>翻卡片 · 拼单词 · 闯关卡 · 每天进步一点点</p>
+</header>
+
+<nav class="nav"><div class="nav-inner" id="navBar">
+  <button data-view="home" class="active"><span class="ico">🏠</span>首页</button>
+  <button data-view="words"><span class="ico">🃏</span>单词</button>
+  <button data-view="spell"><span class="ico">✏️</span>拼写</button>
+  <button data-view="quiz"><span class="ico">🏆</span>闯关</button>
+  <button data-view="grammar"><span class="ico">📖</span>语法</button>
+  <button data-view="daily"><span class="ico">💬</span>每日一句</button>
+</div></nav>
+
+<main>
+  <!-- 首页 -->
+  <section id="view-home" class="view active">
+    <p class="greet" id="greet"></p>
+    <p class="greet-sub">今天也要元气满满地学英语哦～</p>
+    <div class="stat-grid">
+      <div class="stat"><div class="num" id="stWords">0</div><div class="lbl">已学会单词</div></div>
+      <div class="stat"><div class="num g" id="stQuiz">-</div><div class="lbl">闯关最佳成绩</div></div>
+      <div class="stat"><div class="num o" id="stSpell">0</div><div class="lbl">拼写答对</div></div>
+      <div class="stat"><div class="num p" id="stDaily">0</div><div class="lbl">学会的句子</div></div>
+    </div>
+    <h2 class="sec-title"><span class="bar"></span>选择今天的学习任务</h2>
+    <div class="mod-grid">
+      <button class="mod" data-view="words" data-primary-action>
+        <span class="m-ico bg-blue">🃏</span>
+        <span><span class="m-t">单词卡片</span><span class="m-d" style="display:block">6 大主题 60 个基础单词，翻一翻就记住</span></span>
+      </button>
+      <button class="mod" data-view="spell">
+        <span class="m-ico bg-green">✏️</span>
+        <span><span class="m-t">拼写小能手</span><span class="m-d" style="display:block">看中文拼英文，拼对越多越厉害</span></span>
+      </button>
+      <button class="mod" data-view="quiz">
+        <span class="m-ico bg-yellow">🏆</span>
+        <span><span class="m-t">闯关测验</span><span class="m-d" style="display:block">10 道题大闯关，赢星星</span></span>
+      </button>
+      <button class="mod" data-view="grammar">
+        <span class="m-ico bg-purple">📖</span>
+        <span><span class="m-t">语法小课堂</span><span class="m-d" style="display:block">8 个启蒙语法点，一看就懂</span></span>
+      </button>
+      <button class="mod" data-view="daily">
+        <span class="m-ico bg-teal">💬</span>
+        <span><span class="m-t">每日一句</span><span class="m-d" style="display:block">每天一个常用表达，张口就能说</span></span>
+      </button>
+    </div>
+    <div class="tip-banner">🔊 <span>小提示：点击单词和句子旁边的喇叭，就能听到标准发音哦！学习记录会保存在这台电脑的浏览器里。</span></div>
+  </section>
+
+  <!-- 单词卡片 -->
+  <section id="view-words" class="view">
+    <h2 class="sec-title"><span class="bar"></span>单词卡片</h2>
+    <div class="theme-tabs" id="themeTabs"></div>
+    <div class="card flash-wrap">
+      <div class="flashcard" id="flashcard" role="button" aria-label="点击翻卡片">
+        <div class="fc-inner">
+          <div class="fc-face fc-front">
+            <div class="fc-emoji" id="fcEmoji">🐱</div>
+            <div class="fc-en" id="fcEn">cat</div>
+            <div class="btn-row" onclick="event.stopPropagation()">
+              <button class="btn ghost" onclick="speakWord()">🔊 读一读</button>
+            </div>
+            <span class="fc-hint">点卡片翻面看意思 👆</span>
+          </div>
+          <div class="fc-face fc-back">
+            <div class="fc-zh" id="fcZh">猫</div>
+            <div class="fc-ex" id="fcEx">I have a cat.</div>
+            <div class="btn-row" onclick="event.stopPropagation()">
+              <button class="btn ghost" onclick="speakEx()">🔊 读例句</button>
+            </div>
+            <span class="fc-hint">再点一下翻回去</span>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" onclick="prevWord()">⬅ 上一个</button>
+        <button class="btn green" id="btnMaster" data-primary-action onclick="markMastered()">⭐ 我学会了</button>
+        <button class="btn" onclick="nextWord()">下一个 ➡</button>
+      </div>
+      <div class="word-progress" id="wordProgress"></div>
+      <div class="chip-row" id="chipRow"></div>
+    </div>
+  </section>
+
+  <!-- 拼写 -->
+  <section id="view-spell" class="view">
+    <h2 class="sec-title"><span class="bar"></span>拼写小能手</h2>
+    <div class="spell-top" id="spellThemePick"></div>
+    <div class="card spell-card" id="spellCard">
+      <div class="empty-tip">选择上面的主题，开始拼写练习吧！<br>每轮 10 个单词，看中文拼出英文。</div>
+    </div>
+  </section>
+
+  <!-- 闯关 -->
+  <section id="view-quiz" class="view">
+    <h2 class="sec-title"><span class="bar"></span>闯关测验</h2>
+    <div class="card" id="quizBox"></div>
+  </section>
+
+  <!-- 语法 -->
+  <section id="view-grammar" class="view">
+    <h2 class="sec-title"><span class="bar"></span>语法小课堂</h2>
+    <div id="grammarList"></div>
+  </section>
+
+  <!-- 每日一句 -->
+  <section id="view-daily" class="view">
+    <h2 class="sec-title"><span class="bar"></span>每日一句</h2>
+    <div class="card daily-card">
+      <div class="daily-date" id="dailyDate"></div>
+      <div class="daily-en" id="dailyEn"></div>
+      <div class="daily-zh" id="dailyZh"></div>
+      <div class="daily-scene" id="dailyScene"></div>
+      <div class="btn-row">
+        <button class="btn ghost" onclick="speakDaily()">🔊 跟我读</button>
+        <button class="btn green" id="btnDailyLearn" onclick="learnDaily()">⭐ 我记住了</button>
+        <button class="btn yellow" onclick="shuffleDaily()">🎲 换一句</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>儿童英语学习乐园 · 内置 60 个基础单词 / 8 个语法点 / 30 个日常表达<br>学习记录仅保存在本机浏览器中，换一个浏览器需要重新积累哦</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ================= 数据 ================= */
+var THEMES=[
+  {id:"animals",name:"动物",emoji:"🐼"},
+  {id:"fruits",name:"水果",emoji:"🍎"},
+  {id:"colors",name:"颜色",emoji:"🌈"},
+  {id:"family",name:"家庭",emoji:"👨‍👩‍👧"},
+  {id:"school",name:"学校",emoji:"🏫"},
+  {id:"food",name:"食物",emoji:"🍞"}
+];
+var WORDS={
+animals:[
+ {en:"cat",zh:"猫",em:"🐱",ex:"I have a cat."},
+ {en:"dog",zh:"狗",em:"🐶",ex:"The dog is happy."},
+ {en:"bird",zh:"鸟",em:"🐦",ex:"A bird can fly."},
+ {en:"fish",zh:"鱼",em:"🐟",ex:"The fish can swim."},
+ {en:"rabbit",zh:"兔子",em:"🐰",ex:"The rabbit is white."},
+ {en:"duck",zh:"鸭子",em:"🦆",ex:"The duck says quack."},
+ {en:"panda",zh:"熊猫",em:"🐼",ex:"Pandas eat bamboo."},
+ {en:"tiger",zh:"老虎",em:"🐯",ex:"The tiger is big."},
+ {en:"monkey",zh:"猴子",em:"🐵",ex:"The monkey can jump."},
+ {en:"elephant",zh:"大象",em:"🐘",ex:"An elephant has a long nose."}
+],
+fruits:[
+ {en:"apple",zh:"苹果",em:"🍎",ex:"An apple a day."},
+ {en:"banana",zh:"香蕉",em:"🍌",ex:"Monkeys like bananas."},
+ {en:"orange",zh:"橙子",em:"🍊",ex:"The orange is sweet."},
+ {en:"grape",zh:"葡萄",em:"🍇",ex:"I like grapes."},
+ {en:"watermelon",zh:"西瓜",em:"🍉",ex:"Watermelon is cool."},
+ {en:"peach",zh:"桃子",em:"🍑",ex:"The peach is pink."},
+ {en:"pear",zh:"梨",em:"🍐",ex:"This pear is big."},
+ {en:"mango",zh:"芒果",em:"🥭",ex:"Mango is my favourite."},
+ {en:"cherry",zh:"樱桃",em:"🍒",ex:"Cherries are red."},
+ {en:"strawberry",zh:"草莓",em:"🍓",ex:"I love strawberries."}
+],
+colors:[
+ {en:"red",zh:"红色",em:"🔴",ex:"The apple is red."},
+ {en:"blue",zh:"蓝色",em:"🔵",ex:"The sky is blue."},
+ {en:"yellow",zh:"黄色",em:"🟡",ex:"The banana is yellow."},
+ {en:"green",zh:"绿色",em:"🟢",ex:"The grass is green."},
+ {en:"pink",zh:"粉色",em:"🌸",ex:"Pink is pretty."},
+ {en:"purple",zh:"紫色",em:"🟣",ex:"Grapes are purple."},
+ {en:"black",zh:"黑色",em:"⚫",ex:"The cat is black."},
+ {en:"white",zh:"白色",em:"⚪",ex:"Snow is white."},
+ {en:"brown",zh:"棕色",em:"🟤",ex:"The bear is brown."},
+ {en:"gray",zh:"灰色",em:"🪨",ex:"The stone is gray."}
+],
+family:[
+ {en:"father",zh:"爸爸",em:"👨",ex:"Father is tall."},
+ {en:"mother",zh:"妈妈",em:"👩",ex:"Mother is kind."},
+ {en:"brother",zh:"哥哥/弟弟",em:"👦",ex:"My brother is funny."},
+ {en:"sister",zh:"姐姐/妹妹",em:"👧",ex:"My sister is cute."},
+ {en:"grandpa",zh:"爷爷/外公",em:"👴",ex:"Grandpa tells stories."},
+ {en:"grandma",zh:"奶奶/外婆",em:"👵",ex:"Grandma cooks well."},
+ {en:"uncle",zh:"叔叔/舅舅",em:"🧔",ex:"Uncle is strong."},
+ {en:"aunt",zh:"阿姨/姑姑",em:"👩‍🦰",ex:"Aunt likes flowers."},
+ {en:"baby",zh:"宝宝",em:"👶",ex:"The baby is sleeping."},
+ {en:"family",zh:"家庭",em:"👨‍👩‍👧‍👦",ex:"I love my family."}
+],
+school:[
+ {en:"book",zh:"书",em:"📖",ex:"I read a book."},
+ {en:"pen",zh:"钢笔",em:"🖊️",ex:"This is my pen."},
+ {en:"pencil",zh:"铅笔",em:"✏️",ex:"I have a pencil."},
+ {en:"ruler",zh:"尺子",em:"📏",ex:"The ruler is long."},
+ {en:"bag",zh:"书包",em:"🎒",ex:"My bag is blue."},
+ {en:"crayon",zh:"蜡笔",em:"🖍️",ex:"I draw with crayons."},
+ {en:"chair",zh:"椅子",em:"🪑",ex:"The chair is small."},
+ {en:"teacher",zh:"老师",em:"👩‍🏫",ex:"The teacher is nice."},
+ {en:"student",zh:"学生",em:"🧑‍🎓",ex:"I am a student."},
+ {en:"school",zh:"学校",em:"🏫",ex:"I go to school."}
+],
+food:[
+ {en:"rice",zh:"米饭",em:"🍚",ex:"I eat rice."},
+ {en:"bread",zh:"面包",em:"🍞",ex:"Bread is soft."},
+ {en:"milk",zh:"牛奶",em:"🥛",ex:"I drink milk."},
+ {en:"egg",zh:"鸡蛋",em:"🥚",ex:"An egg a day."},
+ {en:"noodle",zh:"面条",em:"🍜",ex:"Noodles are yummy."},
+ {en:"cake",zh:"蛋糕",em:"🍰",ex:"The cake is sweet."},
+ {en:"juice",zh:"果汁",em:"🧃",ex:"I like juice."},
+ {en:"candy",zh:"糖果",em:"🍬",ex:"Candy is sweet."},
+ {en:"cookie",zh:"曲奇饼干",em:"🍪",ex:"Cookies are yummy."},
+ {en:"soup",zh:"汤",em:"🍲",ex:"The soup is hot."}
+]};
+var ALL=[];
+THEMES.forEach(function(t){
+  WORDS[t.id].forEach(function(w){
+    ALL.push({id:t.id+"-"+w.en,theme:t.id,themeName:t.name,en:w.en,zh:w.zh,em:w.em,ex:w.ex});
+  });
+});
+var GRAMMAR=[
+ {title:"a 和 an 怎么选",emoji:"🍎",
+  rule:"表示“一个”时：单词读音以辅音开头用 a，以元音开头用 an。注意看发音，不是看字母！",
+  exs:["a book","a cat","a dog","an apple","an egg","an orange"],
+  tip:"记忆口诀：a e i o u，元音前面 an 住！"},
+ {title:"单数变复数",emoji:"🐱",
+  rule:"一个以上就要变复数：大多数单词直接加 -s；以 s、x、sh、ch 结尾加 -es；还有一些不规则变化要特别记住。",
+  exs:["cat → cats","book → books","box → boxes","bus → buses","fish → fish","child → children"],
+  tip:"不规则复数不多，先把 fish、children、man→men、woman→women 记住就够了。"},
+ {title:"am / is / are 三兄弟",emoji:"🧑‍🤝‍🧑",
+  rule:"表示“是”的时候：I 后面用 am；he、she、it 后面用 is；you、we、they 后面用 are。",
+  exs:["I am happy.","She is my sister.","He is tall.","They are students.","You are my friend."],
+  tip:"口诀：我用 am，你用 are，is 跟着他她它，复数全部都用 are。"},
+ {title:"人称代词",emoji:"👋",
+  rule:"代替人的名字的小词：I（我）、you（你/你们）、he（他）、she（她）、it（它）、we（我们）、they（他们）。",
+  exs:["He is my brother.","She is my teacher.","It is a dog.","We are happy."],
+  tip:"说到男生用 he，女生用 she，动物或东西用 it。"},
+ {title:"this 和 that",emoji:"👉",
+  rule:"this 指近处的“这个”，that 指远处的“那个”。",
+  exs:["This is my book.","That is your bag.","What's this? It's a pen.","What's that? It's a bird."],
+  tip:"手指得到用 this，手指不到用 that。"},
+ {title:"can 表示“会”",emoji:"🏃",
+  rule:"说“会做某事”用 can，can 后面的动词用原形，不加 s。否定是 can't，提问把 can 放句首。",
+  exs:["I can swim.","She can sing.","Can you jump?","Yes, I can. / No, I can't."],
+  tip:"can 后面动词要“素颜”出场：can runs ✘，can run ✔。"},
+ {title:"There is / There are",emoji:"🏠",
+  rule:"表示“有”：后面是单数或不可数的东西用 there is，是复数用 there are。",
+  exs:["There is a cat on the desk.","There are two birds in the tree.","There is some milk."],
+  tip:"先看后面第一个东西是一个还是多个，再选 is 或 are。"},
+ {title:"疑问词小问号",emoji:"❓",
+  rule:"提问要用疑问词开头：what（什么）、where（哪里）、who（谁）、how（怎么样）。",
+  exs:["What's this?","Where is my pen?","Who is he?","How are you?"],
+  tip:"what 问事物，where 问地点，who 问人，how 问状态。"}
+];
+var DAILY=[
+ {en:"Good morning!",zh:"早上好！",scene:"早上见面打招呼"},
+ {en:"How are you?",zh:"你好吗？",scene:"见到朋友时问候"},
+ {en:"I'm fine, thank you.",zh:"我很好，谢谢。",scene:"回答别人的问候"},
+ {en:"What's your name?",zh:"你叫什么名字？",scene:"认识新朋友"},
+ {en:"My name is Lily.",zh:"我叫莉莉。",scene:"介绍自己的名字"},
+ {en:"Nice to meet you!",zh:"很高兴认识你！",scene:"第一次见面"},
+ {en:"How old are you?",zh:"你几岁了？",scene:"询问年龄"},
+ {en:"I'm seven years old.",zh:"我七岁了。",scene:"回答年龄"},
+ {en:"Thank you!",zh:"谢谢！",scene:"得到帮助或礼物时"},
+ {en:"You're welcome.",zh:"不客气。",scene:"别人说谢谢时"},
+ {en:"I'm sorry.",zh:"对不起。",scene:"做错事道歉"},
+ {en:"See you tomorrow!",zh:"明天见！",scene:"放学或分别时"},
+ {en:"Good night!",zh:"晚安！",scene:"睡觉前"},
+ {en:"Let's go!",zh:"我们走吧！",scene:"准备出发时"},
+ {en:"Well done!",zh:"做得好！",scene:"夸奖鼓励别人"},
+ {en:"I like apples.",zh:"我喜欢苹果。",scene:"表达喜好"},
+ {en:"Do you like bananas?",zh:"你喜欢香蕉吗？",scene:"询问别人的喜好"},
+ {en:"Yes, I do.",zh:"是的。",scene:"肯定回答"},
+ {en:"No, I don't.",zh:"不。",scene:"否定回答"},
+ {en:"What's this?",zh:"这是什么？",scene:"询问身边的东西"},
+ {en:"It's a book.",zh:"这是一本书。",scene:"回答是什么"},
+ {en:"Where is my bag?",zh:"我的书包在哪里？",scene:"找东西"},
+ {en:"It's on the desk.",zh:"它在书桌上。",scene:"说明位置"},
+ {en:"I can jump!",zh:"我会跳！",scene:"展示自己会做的事"},
+ {en:"Can you swim?",zh:"你会游泳吗？",scene:"询问别人的本领"},
+ {en:"How's the weather?",zh:"天气怎么样？",scene:"聊天气"},
+ {en:"It's sunny today.",zh:"今天是晴天。",scene:"描述天气"},
+ {en:"I'm hungry.",zh:"我饿了。",scene:"表达感受"},
+ {en:"Let's play together!",zh:"我们一起玩吧！",scene:"邀请小伙伴"},
+ {en:"I love my family!",zh:"我爱我的家人！",scene:"表达爱"}
+];
+
+/* ================= 学习记录 ================= */
+var KEY="kids-english-park-v1";
+var store={mastered:{},quizBest:null,quizRounds:0,spellRight:0,spellAll:0,dailyLearned:[]};
+try{
+  var raw=localStorage.getItem(KEY);
+  if(raw){var s=JSON.parse(raw);for(var k in store){if(s[k]!==undefined)store[k]=s[k];}}
+}catch(e){}
+function saveStore(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
+
+/* ================= 语音朗读 ================= */
+function speak(text){
+  if(!("speechSynthesis" in window)){toast("当前浏览器不支持语音朗读");return;}
+  try{
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(text);
+    u.lang="en-US";u.rate=0.85;u.pitch=1.05;
+    var vs=window.speechSynthesis.getVoices();
+    for(var i=0;i<vs.length;i++){if(/^en/i.test(vs[i].lang)){u.voice=vs[i];break;}}
+    window.speechSynthesis.speak(u);
+  }catch(e){toast("朗读失败，请稍后再试");}
+}
+if("speechSynthesis" in window){window.speechSynthesis.onvoiceschanged=function(){};}
+
+/* ================= 通用工具 ================= */
+function $(id){return document.getElementById(id);}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var toastTimer=null;
+function toast(msg){
+  var t=$("toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},2200);
+}
+function masteredCount(){return Object.keys(store.mastered).length;}
+
+/* ================= 导航 ================= */
+var views=["home","words","spell","quiz","grammar","daily"];
+function showView(name){
+  views.forEach(function(v){$( "view-"+v).classList.toggle("active",v===name);});
+  var btns=document.querySelectorAll("#navBar button");
+  btns.forEach(function(b){b.classList.toggle("active",b.getAttribute("data-view")===name);});
+  if(name==="home")renderHome();
+  window.scrollTo(0,0);
+}
+document.addEventListener("click",function(e){
+  var el=e.target.closest("[data-view]");
+  if(el){showView(el.getAttribute("data-view"));}
+});
+
+/* ================= 首页 ================= */
+function renderHome(){
+  var h=new Date().getHours();
+  var g=h<6?"🌙 夜深啦":(h<12?"🌞 早上好":(h<18?"🌤️ 下午好":"🌆 晚上好"));
+  $("greet").textContent=g+"，小朋友！";
+  $("stWords").textContent=masteredCount()+" / "+ALL.length;
+  $("stQuiz").textContent=store.quizBest===null?"-":store.quizBest+"/10";
+  $("stSpell").textContent=store.spellRight;
+  $("stDaily").textContent=store.dailyLearned.length;
+}
+
+/* ================= 单词卡片 ================= */
+var curTheme="animals",curIndex=0;
+function themeWords(){return ALL.filter(function(w){return w.theme===curTheme;});}
+function renderThemeTabs(){
+  var box=$("themeTabs");box.innerHTML="";
+  THEMES.forEach(function(t){
+    var b=document.createElement("button");
+    b.className=t.id===curTheme?"active":"";
+    b.innerHTML=t.emoji+" "+t.name;
+    b.onclick=function(){curTheme=t.id;curIndex=0;renderThemeTabs();renderWordChips();renderFlash();};
+    box.appendChild(b);
+  });
+}
+function renderWordChips(){
+  var box=$("chipRow");box.innerHTML="";
+  themeWords().forEach(function(w,i){
+    var b=document.createElement("button");
+    b.className="chip"+(i===curIndex?" cur":"");
+    var star=store.mastered[w.id]?"on":"";
+    b.innerHTML='<span class="star '+star+'">★</span>'+w.em+" "+w.en;
+    b.onclick=function(){curIndex=i;renderWordChips();renderFlash();};
+    box.appendChild(b);
+  });
+}
+function renderFlash(){
+  var list=themeWords(),w=list[curIndex];
+  $("flashcard").classList.remove("flipped");
+  $("fcEmoji").textContent=w.em;
+  $("fcEn").textContent=w.en;
+  $("fcZh").textContent=w.zh;
+  $("fcEx").textContent=w.ex;
+  var btn=$("btnMaster");
+  if(store.mastered[w.id]){btn.textContent="✅ 已学会";btn.classList.add("done");btn.classList.remove("green");}
+  else{btn.textContent="⭐ 我学会了";btn.classList.remove("done");btn.classList.add("green");}
+  $("wordProgress").textContent="当前主题「"+themeName(curTheme)+"」：第 "+(curIndex+1)+" / "+list.length+" 个 · 已学会 "+list.filter(function(x){return store.mastered[x.id];}).length+" 个";
+}
+function themeName(id){for(var i=0;i<THEMES.length;i++){if(THEMES[i].id===id)return THEMES[i].name;}return id;}
+$("flashcard").addEventListener("click",function(){$("flashcard").classList.toggle("flipped");});
+function speakWord(){speak(themeWords()[curIndex].en);}
+function speakEx(){speak(themeWords()[curIndex].ex);}
+function prevWord(){var n=themeWords().length;curIndex=(curIndex-1+n)%n;renderWordChips();renderFlash();}
+function nextWord(){var n=themeWords().length;curIndex=(curIndex+1)%n;renderWordChips();renderFlash();}
+function markMastered(){
+  var w=themeWords()[curIndex];
+  if(store.mastered[w.id]){toast("这个单词已经学会啦！");return;}
+  store.mastered[w.id]=true;saveStore();
+  renderFlash();renderWordChips();
+  toast("太棒了！「"+w.zh+"」学会啦 ⭐");
+  speak(w.en);
+  setTimeout(nextWord,650);
+}
+
+/* ================= 拼写 ================= */
+var spellQueue=[],spellPos=0,spellReveal=1,spellDone=false,spellRoundRight=0;
+function renderSpellPick(){
+  var box=$("spellThemePick");box.innerHTML="";
+  var all=document.createElement("button");
+  all.className="btn"+(spellQueue.length===0?" primary":"");
+  all.innerHTML="🎯 全部单词（随机）";
+  all.onclick=function(){startSpell(null);};
+  box.appendChild(all);
+  THEMES.forEach(function(t){
+    var b=document.createElement("button");
+    b.className="btn";
+    b.innerHTML=t.emoji+" "+t.name;
+    b.onclick=function(){startSpell(t.id);};
+    box.appendChild(b);
+  });
+}
+function startSpell(themeId){
+  var pool=themeId?ALL.filter(function(w){return w.theme===themeId;}):ALL.slice();
+  spellQueue=shuffle(pool.slice()).slice(0,10);
+  spellPos=0;spellRoundRight=0;
+  renderSpellCard();
+}
+function renderSpellCard(){
+  var card=$("spellCard");
+  if(!spellQueue.length){card.innerHTML='<div class="empty-tip">选择上面的主题，开始拼写练习吧！<br>每轮 10 个单词，看中文拼出英文。</div>';return;}
+  var w=spellQueue[spellPos];
+  spellReveal=1;spellDone=false;
+  var blanks="";
+  for(var i=0;i<w.en.length;i++){
+    blanks+='<div class="blank" id="bl-'+i+'">'+(i===0?w.en[0]:"")+"</div>";
+  }
+  card.innerHTML=
+    '<div class="spell-emoji">'+w.em+'</div>'+
+    '<div class="spell-zh">'+w.zh+' <button class="btn ghost" style="padding:6px 12px;font-size:13px" onclick="speak(\''+w.en+'\')">🔊</button></div>'+
+    '<div class="blank-row">'+blanks+'</div>'+
+    '<input class="spell-input" id="spellInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="输入英文单词" onkeydown="if(event.key===\'Enter\')checkSpell()">'+
+    '<div class="feedback" id="spellFb"></div>'+
+    '<div class="btn-row">'+
+      '<button class="btn ghost" onclick="spellHint()">💡 提示</button>'+
+      '<button class="btn primary" id="spellCheckBtn" onclick="checkSpell()">✅ 提交</button>'+
+      '<button class="btn" onclick="spellNext()">➡ 下一个</button>'+
+    '</div>'+
+    '<div class="spell-stat">本轮第 '+(spellPos+1)+' / '+spellQueue.length+' 个 · 本轮答对 '+spellRoundRight+' 个 · 累计答对 '+store.spellRight+' 个</div>';
+  $("spellInput").focus();
+}
+function spellHint(){
+  if(spellDone)return;
+  var w=spellQueue[spellPos];
+  if(spellReveal>=w.en.length){toast("提示用完啦，试着自己拼一下吧！");return;}
+  $("bl-"+spellReveal).textContent=w.en[spellReveal];
+  spellReveal++;
+}
+function checkSpell(){
+  if(spellDone)return;
+  var w=spellQueue[spellPos];
+  var val=($("spellInput").value||"").trim().toLowerCase();
+  var fb=$("spellFb");
+  if(!val){fb.textContent="先写下你的答案哦～";fb.className="feedback bad";return;}
+  store.spellAll++;
+  if(val===w.en.toLowerCase()){
+    spellDone=true;spellRoundRight++;store.spellRight++;saveStore();
+    fb.textContent="✅ 拼对啦！"+w.en+" 真棒！";fb.className="feedback good";
+    for(var i=0;i<w.en.length;i++){$("bl-"+i).textContent=w.en[i];$("bl-"+i).classList.add("ok");}
+    $("spellCheckBtn").disabled=true;
+    speak(w.en);
+    setTimeout(function(){if(spellDone)spellNext();},1400);
+  }else{
+    fb.textContent="❌ 不太对哦，正确答案是 "+w.en+"，点“下一个”再试试吧！";
+    fb.className="feedback bad";
+    saveStore();
+    for(var j=0;j<w.en.length;j++){$("bl-"+j).classList.add("no");}
+  }
+}
+function spellNext(){
+  if(spellPos>=spellQueue.length-1){
+    $("spellCard").innerHTML='<div class="empty-tip">🎉 本轮拼写完成！<br>本轮答对 '+spellRoundRight+' / '+spellQueue.length+' 个<br><br><button class="btn primary" onclick="startSpell(null)">🔄 再来一轮</button></div>';
+    spellQueue=[];
+    return;
+  }
+  spellPos++;renderSpellCard();
+}
+
+/* ================= 闯关测验 ================= */
+var quizQs=[],quizPos=0,quizScore=0,quizLocked=false;
+function renderQuizIntro(){
+  var best=store.quizBest===null?"还没有记录":("最佳成绩 "+store.quizBest+" / 10");
+  $("quizBox").innerHTML=
+    '<div class="quiz-intro">'+
+      '<div class="big">🏆</div>'+
+      '<h3>英语大闯关</h3>'+
+      '<p>一共 10 道题，有看图选词、听音辨词和中英文互译。<br>答对越多，星星越多！<br><br>'+best+' · 已闯关 '+store.quizRounds+' 次</p>'+
+      '<button class="btn primary" data-primary-action onclick="startQuiz()">🚀 开始闯关</button>'+
+    '</div>';
+}
+function makeQuiz(){
+  var picks=shuffle(ALL.slice()).slice(0,10);
+  return picks.map(function(w){
+    var types=["see","read","listen"];
+    var type=types[Math.floor(Math.random()*types.length)];
+    var others=shuffle(ALL.filter(function(x){return x.id!==w.id;})).slice(0,3);
+    var opts,answer;
+    if(type==="read"){
+      opts=shuffle([w].concat(others)).map(function(x){return {text:x.zh,val:x.id};});
+      answer=w.zh;
+    }else{
+      opts=shuffle([w].concat(others)).map(function(x){return {text:x.en,val:x.id};});
+      answer=w.en;
+    }
+    return {w:w,type:type,opts:opts,answer:answer};
+  });
+}
+function startQuiz(){
+  quizQs=makeQuiz();quizPos=0;quizScore=0;quizLocked=false;
+  renderQuizQ();
+}
+function renderQuizQ(){
+  quizLocked=false;
+  var q=quizQs[quizPos],w=q.w;
+  var prompt="";
+  if(q.type==="see"){
+    prompt='<div class="q-emoji">'+w.em+'</div><div class="q-text">'+w.zh+'</div><div class="q-sub">它的英文是什么？</div>';
+  }else if(q.type==="read"){
+    prompt='<div class="q-text">'+w.en+'</div><div class="q-sub"><button class="btn ghost" style="padding:6px 14px;font-size:13px" onclick="speak(\''+w.en+'\')">🔊 读一读</button></div><div class="q-sub">它的中文意思是什么？</div>';
+  }else{
+    prompt='<div class="q-emoji">🎧</div><div class="q-text"><button class="btn ghost" onclick="speak(\''+w.en+'\')">🔊 点击听发音</button></div><div class="q-sub">听到的单词是哪一个？</div>';
+    setTimeout(function(){speak(w.en);},350);
+  }
+  var optsHtml=q.opts.map(function(o,i){
+    return '<button class="opt" id="opt-'+i+'" onclick="pickOpt('+i+')">'+o.text+'</button>';
+  }).join("");
+  $("quizBox").innerHTML=
+    '<div class="quiz-head"><span>第 '+(quizPos+1)+' / '+quizQs.length+' 题</span><span>⭐ '+quizScore+' 分</span></div>'+
+    '<div class="qbar"><i style="width:'+(quizPos/quizQs.length*100)+'%"></i></div>'+
+    '<div class="q-prompt">'+prompt+'</div>'+
+    '<div class="opts">'+optsHtml+'</div>';
+}
+function pickOpt(i){
+  if(quizLocked)return;
+  quizLocked=true;
+  var q=quizQs[quizPos];
+  var chosen=q.opts[i];
+  var rightIdx=-1;
+  q.opts.forEach(function(o,idx){if(o.val===q.w.id)rightIdx=idx;});
+  if(chosen.val===q.w.id){
+    quizScore++;
+    $("opt-"+i).classList.add("right");
+    speak(q.w.en);
+    toast("✅ 答对啦！");
+  }else{
+    $("opt-"+i).classList.add("wrong");
+    $("opt-"+rightIdx).classList.add("right");
+    toast("❌ 正确答案是 "+q.answer);
+  }
+  q.opts.forEach(function(o,idx){if(idx!==i&&idx!==rightIdx)$("opt-"+idx).classList.add("dim");});
+  setTimeout(function(){
+    quizPos++;
+    if(quizPos>=quizQs.length)renderQuizResult();else renderQuizQ();
+  },1100);
+}
+function renderQuizResult(){
+  store.quizRounds++;
+  if(store.quizBest===null||quizScore>store.quizBest)store.quizBest=quizScore;
+  saveStore();
+  var stars=quizScore>=9?"⭐⭐⭐":(quizScore>=6?"⭐⭐":(quizScore>=3?"⭐":""));
+  var msg=quizScore>=9?"太厉害啦，你是英语小达人！":(quizScore>=6?"很棒哦，再练练就能拿满星！":(quizScore>=3?"不错的开始，继续加油！":"没关系，多翻翻单词卡片再来一次！"));
+  $("quizBox").innerHTML=
+    '<div class="result-box">'+
+      '<div class="big" style="font-size:56px">'+(quizScore>=6?"🎉":"💪")+'</div>'+
+      '<div class="stars">'+(stars||"—")+'</div>'+
+      '<div class="score-line">'+quizScore+' / '+quizQs.length+'</div>'+
+      '<div class="result-msg">'+msg+'<br>历史最佳：'+store.quizBest+' / 10 · 累计闯关 '+store.quizRounds+' 次</div>'+
+      '<div class="btn-row">'+
+        '<button class="btn primary" onclick="startQuiz()">🔄 再来一轮</button>'+
+        '<button class="btn" data-view="words">🃏 去复习单词</button>'+
+      '</div>'+
+    '</div>';
+}
+
+/* ================= 语法小课堂 ================= */
+function renderGrammar(){
+  var box=$("grammarList");box.innerHTML="";
+  GRAMMAR.forEach(function(g,i){
+    var item=document.createElement("div");
+    item.className="g-item"+(i===0?" open":"");
+    var exs=g.exs.map(function(e){return '<span class="g-ex">'+e+'</span>';}).join("");
+    item.innerHTML=
+      '<button class="g-head"><span class="g-ico">'+g.emoji+'</span>'+g.title+'<span class="g-arrow">▼</span></button>'+
+      '<div class="g-body"><div class="g-inner">'+
+        '<div class="g-rule">'+g.rule+'</div>'+
+        '<div class="g-exs">'+exs+'</div>'+
+        '<div class="g-tip">💡 '+g.tip+'</div>'+
+      '</div></div>';
+    item.querySelector(".g-head").onclick=function(){item.classList.toggle("open");};
+    box.appendChild(item);
+  });
+}
+
+/* ================= 每日一句 ================= */
+var dailyIdx=-1;
+function todayDailyIndex(){
+  var now=new Date();
+  var start=new Date(now.getFullYear(),0,0);
+  var day=Math.floor((now-start)/86400000);
+  return day%DAILY.length;
+}
+function renderDaily(forceIdx){
+  dailyIdx=(forceIdx===undefined)?todayDailyIndex():forceIdx;
+  var d=DAILY[dailyIdx];
+  var now=new Date();
+  $("dailyDate").textContent="📅 "+now.getFullYear()+" 年 "+(now.getMonth()+1)+" 月 "+now.getDate()+" 日";
+  $("dailyEn").textContent=d.en;
+  $("dailyZh").textContent=d.zh;
+  $("dailyScene").textContent="🎬 使用场景："+d.scene;
+  var learned=store.dailyLearned.indexOf(dailyIdx)>=0;
+  var btn=$("btnDailyLearn");
+  if(learned){btn.textContent="✅ 已记住";btn.classList.add("done");btn.classList.remove("green");}
+  else{btn.textContent="⭐ 我记住了";btn.classList.remove("done");btn.classList.add("green");}
+}
+function speakDaily(){speak(DAILY[dailyIdx].en);}
+function learnDaily(){
+  if(store.dailyLearned.indexOf(dailyIdx)>=0){toast("这句话已经记住啦！");return;}
+  store.dailyLearned.push(dailyIdx);saveStore();
+  renderDaily(dailyIdx);
+  toast("又记住一句，真棒！🎈");
+}
+function shuffleDaily(){
+  var n=DAILY.length,idx=Math.floor(Math.random()*n);
+  if(idx===dailyIdx)idx=(idx+1)%n;
+  renderDaily(idx);
+  speak(DAILY[idx].en);
+}
+
+/* ================= 初始化 ================= */
+renderHome();
+renderThemeTabs();
+renderWordChips();
+renderFlash();
+renderSpellPick();
+renderQuizIntro();
+renderGrammar();
+renderDaily();
+</script>
+</body>
+</html>
