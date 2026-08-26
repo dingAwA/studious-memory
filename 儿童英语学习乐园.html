@@ -244,7 +244,7 @@ footer{text-align:center;color:#9db0c7;font-size:12px;padding:26px 16px 34px;lin
 
 <header class="hero">
   <h1>🌈 儿童英语学习乐园</h1>
-  <p>翻卡片 · 拼单词 · 闯关卡 · 每天进步一点点</p>
+  <p>同步《新交际英语》二年级上册 · 翻卡片 · 拼单词 · 闯关卡 · 每天进步一点点</p>
 </header>
 
 <nav class="nav"><div class="nav-inner" id="navBar">
@@ -271,7 +271,7 @@ footer{text-align:center;color:#9db0c7;font-size:12px;padding:26px 16px 34px;lin
     <div class="mod-grid">
       <button class="mod" data-view="words" data-primary-action>
         <span class="m-ico bg-blue">🃏</span>
-        <span><span class="m-t">单词卡片</span><span class="m-d" style="display:block">6 大主题 60 个基础单词，翻一翻就记住</span></span>
+        <span><span class="m-t">单词卡片</span><span class="m-d" style="display:block">6 大基础主题 + 课本 6 单元同步单词</span></span>
       </button>
       <button class="mod" data-view="spell">
         <span class="m-ico bg-green">✏️</span>
@@ -366,7 +366,7 @@ footer{text-align:center;color:#9db0c7;font-size:12px;padding:26px 16px 34px;lin
   </section>
 </main>
 
-<footer>儿童英语学习乐园 · 内置 60 个基础单词 / 8 个语法点 / 30 个日常表达<br>学习记录仅保存在本机浏览器中，换一个浏览器需要重新积累哦</footer>
+<footer>儿童英语学习乐园 · 内置 105 个单词（60 个基础词 + 课本 45 词）/ 8 个语法点 / 30 个日常表达<br>学习记录仅保存在本机浏览器中，换一个浏览器需要重新积累哦</footer>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -378,7 +378,13 @@ var THEMES=[
   {id:"colors",name:"颜色",emoji:"🌈"},
   {id:"family",name:"家庭",emoji:"👨‍👩‍👧"},
   {id:"school",name:"学校",emoji:"🏫"},
-  {id:"food",name:"食物",emoji:"🍞"}
+  {id:"food",name:"食物",emoji:"🍞"},
+  {id:"u1",name:"一·情绪",emoji:"😊"},
+  {id:"u2",name:"二·食物",emoji:"🍽️"},
+  {id:"u3",name:"三·天气",emoji:"🌦️"},
+  {id:"u4",name:"四·季节",emoji:"🍂"},
+  {id:"u5",name:"五·衣服",emoji:"👕"},
+  {id:"u6",name:"六·节日",emoji:"🎁"}
 ];
 var WORDS={
 animals:[
@@ -452,6 +458,64 @@ food:[
  {en:"candy",zh:"糖果",em:"🍬",ex:"Candy is sweet."},
  {en:"cookie",zh:"曲奇饼干",em:"🍪",ex:"Cookies are yummy."},
  {en:"soup",zh:"汤",em:"🍲",ex:"The soup is hot."}
+],
+/* ===== 课本同步：新交际英语 二年级上册 ===== */
+u1:[
+ {en:"happy",zh:"高兴的",em:"😄",ex:"We're happy. We're hungry!"},
+ {en:"sad",zh:"难过的",em:"😢",ex:"Are you sad? No, I'm happy."},
+ {en:"tired",zh:"累的",em:"😮‍💨",ex:"We're tired."},
+ {en:"hungry",zh:"饥饿的",em:"🤤",ex:"We're hungry!"},
+ {en:"thirsty",zh:"口渴的",em:"🥤",ex:"Are you thirsty? Yes, we are."},
+ {en:"hot",zh:"热的",em:"🥵",ex:"Are you hot? No, we're cold."},
+ {en:"cold",zh:"冷的",em:"🥶",ex:"We're cold!"},
+ {en:"angry",zh:"生气的",em:"😠",ex:"Are you angry?"},
+ {en:"scared",zh:"害怕的",em:"😱",ex:"Are you scared? Yes, I am."}
+],
+u2:[
+ {en:"apple",zh:"苹果",em:"🍎",ex:"Apples and bananas, yummy!"},
+ {en:"banana",zh:"香蕉",em:"🍌",ex:"Apples and bananas, yummy!"},
+ {en:"bread",zh:"面包",em:"🍞",ex:"Milk and bread, yummy!"},
+ {en:"milk",zh:"牛奶",em:"🥛",ex:"Milk and bread, yummy!"},
+ {en:"noodles",zh:"面条",em:"🍜",ex:"Rice and noodles, yummy!"},
+ {en:"rice",zh:"米饭",em:"🍚",ex:"Rice and noodles, yummy!"},
+ {en:"cake",zh:"蛋糕",em:"🍰",ex:"Let's eat the cake!"},
+ {en:"juice",zh:"果汁",em:"🧃",ex:"I like juice."},
+ {en:"egg",zh:"鸡蛋",em:"🥚",ex:"I have an egg."}
+],
+u3:[
+ {en:"sunny",zh:"晴朗的",em:"☀️",ex:"It's sunny today. Let's play football!"},
+ {en:"cloudy",zh:"多云的",em:"⛅",ex:"It's cloudy today. Let's have a picnic!"},
+ {en:"rainy",zh:"下雨的",em:"🌧️",ex:"It's rainy today. Let's play with water!"},
+ {en:"snowy",zh:"下雪的",em:"❄️",ex:"It's snowy today. Let's make a snowman!"},
+ {en:"windy",zh:"刮风的",em:"🌬️",ex:"It's windy today. Let's fly a kite!"}
+],
+u4:[
+ {en:"spring",zh:"春天",em:"🌱",ex:"Spring is warm. The flowers are red."},
+ {en:"summer",zh:"夏天",em:"🌞",ex:"Summer is hot. The trees are green."},
+ {en:"autumn",zh:"秋天",em:"🍂",ex:"Autumn is cool. The leaves are yellow."},
+ {en:"winter",zh:"冬天",em:"⛄",ex:"Winter is cold. The snow is white."},
+ {en:"flower",zh:"花",em:"🌸",ex:"The flowers are red."},
+ {en:"tree",zh:"树",em:"🌳",ex:"The trees are green."},
+ {en:"leaf",zh:"树叶",em:"🍁",ex:"The leaves are yellow."},
+ {en:"snow",zh:"雪",em:"🌨️",ex:"The snow is white."}
+],
+u5:[
+ {en:"dress",zh:"连衣裙",em:"👗",ex:"I like your dress!"},
+ {en:"T-shirt",zh:"T恤衫",em:"👕",ex:"It's my T-shirt."},
+ {en:"shorts",zh:"短裤",em:"🩳",ex:"These shorts are cool."},
+ {en:"skirt",zh:"短裙",em:"🩰",ex:"The skirt is pink."},
+ {en:"trousers",zh:"长裤",em:"👖",ex:"The trousers are blue."},
+ {en:"shoes",zh:"鞋子",em:"👟",ex:"My shoes are new."}
+],
+u6:[
+ {en:"card",zh:"贺卡",em:"💌",ex:"Here's a card for you!"},
+ {en:"gift",zh:"礼物",em:"🎁",ex:"Here's a gift for you!"},
+ {en:"tree",zh:"树",em:"🎄",ex:"Look at the Christmas tree!"},
+ {en:"star",zh:"星星",em:"⭐",ex:"A star for the tree!"},
+ {en:"bell",zh:"铃铛",em:"🔔",ex:"The bell is gold."},
+ {en:"sock",zh:"袜子",em:"🧦",ex:"Put the gift in the sock."},
+ {en:"candle",zh:"蜡烛",em:"🕯️",ex:"Light the candle."},
+ {en:"gift box",zh:"礼物盒",em:"🎀",ex:"The gift box is red."}
 ]};
 var ALL=[];
 THEMES.forEach(function(t){
@@ -666,6 +730,7 @@ function renderSpellCard(){
   spellReveal=1;spellDone=false;
   var blanks="";
   for(var i=0;i<w.en.length;i++){
+    if(!/[a-zA-Z]/.test(w.en[i])){blanks+='<div class="blank ok">'+w.en[i]+"</div>";continue;}
     blanks+='<div class="blank" id="bl-'+i+'">'+(i===0?w.en[0]:"")+"</div>";
   }
   card.innerHTML=
@@ -685,6 +750,7 @@ function renderSpellCard(){
 function spellHint(){
   if(spellDone)return;
   var w=spellQueue[spellPos];
+  while(spellReveal<w.en.length&&!/[a-zA-Z]/.test(w.en[spellReveal]))spellReveal++;
   if(spellReveal>=w.en.length){toast("提示用完啦，试着自己拼一下吧！");return;}
   $("bl-"+spellReveal).textContent=w.en[spellReveal];
   spellReveal++;
