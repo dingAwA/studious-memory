@@ -92,6 +92,13 @@ main{max-width:960px;margin:0 auto;padding:22px 16px 90px}
 }
 
 /* ========== 单词卡片 ========== */
+.book-tabs{display:flex;gap:8px;padding:2px 2px 10px;flex-wrap:wrap}
+.book-tabs button{
+  padding:7px 16px;border-radius:999px;background:#fff;box-shadow:var(--shadow);
+  font-size:13px;color:var(--muted);font-weight:600;transition:.18s;border:2px solid transparent;
+}
+.book-tabs button.active{background:linear-gradient(120deg,var(--purple),var(--blue));color:#fff}
+.book-tabs button:not(.active):hover{border-color:var(--purple);color:var(--purple)}
 .theme-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
 .theme-tabs::-webkit-scrollbar{display:none}
 .theme-tabs button{
@@ -244,7 +251,7 @@ footer{text-align:center;color:#9db0c7;font-size:12px;padding:26px 16px 34px;lin
 
 <header class="hero">
   <h1>🌈 儿童英语学习乐园</h1>
-  <p>同步《新交际英语》二年级上册 · 翻卡片 · 拼单词 · 闯关卡 · 每天进步一点点</p>
+  <p>同步《新交际英语》二上 ·《人教版英语》七上 · 翻卡片 · 拼单词 · 闯关卡</p>
 </header>
 
 <nav class="nav"><div class="nav-inner" id="navBar">
@@ -271,7 +278,7 @@ footer{text-align:center;color:#9db0c7;font-size:12px;padding:26px 16px 34px;lin
     <div class="mod-grid">
       <button class="mod" data-view="words" data-primary-action>
         <span class="m-ico bg-blue">🃏</span>
-        <span><span class="m-t">单词卡片</span><span class="m-d" style="display:block">6 大基础主题 + 课本 6 单元同步单词</span></span>
+        <span><span class="m-t">单词卡片</span><span class="m-d" style="display:block">启蒙基础 + 二上 + 七上，三套教材 264 词</span></span>
       </button>
       <button class="mod" data-view="spell">
         <span class="m-ico bg-green">✏️</span>
@@ -296,6 +303,7 @@ footer{text-align:center;color:#9db0c7;font-size:12px;padding:26px 16px 34px;lin
   <!-- 单词卡片 -->
   <section id="view-words" class="view">
     <h2 class="sec-title"><span class="bar"></span>单词卡片</h2>
+    <div class="book-tabs" id="bookTabs"></div>
     <div class="theme-tabs" id="themeTabs"></div>
     <div class="card flash-wrap">
       <div class="flashcard" id="flashcard" role="button" aria-label="点击翻卡片">
@@ -366,25 +374,35 @@ footer{text-align:center;color:#9db0c7;font-size:12px;padding:26px 16px 34px;lin
   </section>
 </main>
 
-<footer>儿童英语学习乐园 · 内置 105 个单词（60 个基础词 + 课本 45 词）/ 8 个语法点 / 30 个日常表达<br>学习记录仅保存在本机浏览器中，换一个浏览器需要重新积累哦</footer>
+<footer>儿童英语学习乐园 · 内置 264 个单词（60 启蒙基础 + 45 二上课本 + 159 七上课本）/ 8 个语法点 / 30 个日常表达<br>学习记录仅保存在本机浏览器中，换一个浏览器需要重新积累哦</footer>
 <div class="toast" id="toast"></div>
 
 <script>
 "use strict";
 /* ================= 数据 ================= */
 var THEMES=[
-  {id:"animals",name:"动物",emoji:"🐼"},
-  {id:"fruits",name:"水果",emoji:"🍎"},
-  {id:"colors",name:"颜色",emoji:"🌈"},
-  {id:"family",name:"家庭",emoji:"👨‍👩‍👧"},
-  {id:"school",name:"学校",emoji:"🏫"},
-  {id:"food",name:"食物",emoji:"🍞"},
-  {id:"u1",name:"一·情绪",emoji:"😊"},
-  {id:"u2",name:"二·食物",emoji:"🍽️"},
-  {id:"u3",name:"三·天气",emoji:"🌦️"},
-  {id:"u4",name:"四·季节",emoji:"🍂"},
-  {id:"u5",name:"五·衣服",emoji:"👕"},
-  {id:"u6",name:"六·节日",emoji:"🎁"}
+  {id:"animals",name:"动物",emoji:"🐼",group:"基础"},
+  {id:"fruits",name:"水果",emoji:"🍎",group:"基础"},
+  {id:"colors",name:"颜色",emoji:"🌈",group:"基础"},
+  {id:"family",name:"家庭",emoji:"👨‍👩‍👧",group:"基础"},
+  {id:"school",name:"学校",emoji:"🏫",group:"基础"},
+  {id:"food",name:"食物",emoji:"🍞",group:"基础"},
+  {id:"u1",name:"情绪",emoji:"😊",group:"二上"},
+  {id:"u2",name:"食物",emoji:"🍽️",group:"二上"},
+  {id:"u3",name:"天气",emoji:"🌦️",group:"二上"},
+  {id:"u4",name:"季节",emoji:"🍂",group:"二上"},
+  {id:"u5",name:"衣服",emoji:"👕",group:"二上"},
+  {id:"u6",name:"节日",emoji:"🎁",group:"二上"},
+  {id:"g7s1",name:"S1 问候",emoji:"👋",group:"七上"},
+  {id:"g7s2",name:"S2 整理",emoji:"🔑",group:"七上"},
+  {id:"g7s3",name:"S3 农场",emoji:"🥕",group:"七上"},
+  {id:"g7u1",name:"U1 你我",emoji:"🎓",group:"七上"},
+  {id:"g7u2",name:"U2 爱好",emoji:"🏓",group:"七上"},
+  {id:"g7u3",name:"U3 校园",emoji:"🏛️",group:"七上"},
+  {id:"g7u4",name:"U4 课程",emoji:"🧬",group:"七上"},
+  {id:"g7u5",name:"U5 社团",emoji:"🎭",group:"七上"},
+  {id:"g7u6",name:"U6 作息",emoji:"⏰",group:"七上"},
+  {id:"g7u7",name:"U7 生日",emoji:"🎂",group:"七上"}
 ];
 var WORDS={
 animals:[
@@ -516,8 +534,190 @@ u6:[
  {en:"sock",zh:"袜子",em:"🧦",ex:"Put the gift in the sock."},
  {en:"candle",zh:"蜡烛",em:"🕯️",ex:"Light the candle."},
  {en:"gift box",zh:"礼物盒",em:"🎀",ex:"The gift box is red."}
-]};
+],
+/* ===== 课本同步：人教版初中英语 七年级上册（2026新版）重点词汇 ===== */
+g7s1:[
+ {en:"unit",zh:"[n.] 单元",em:"📗",ex:"This is the first unit of the book."},
+ {en:"greet",zh:"[v.] 招呼；问候",em:"👋",ex:"We greet our teacher every morning."},
+ {en:"each",zh:"[adj. pron.] 每个；各自",em:"🧍",ex:"Each student has a new English book."},
+ {en:"other",zh:"[pron. adj.] 另外的人（或物）；其他的",em:"🔁",ex:"Where are the other students?"},
+ {en:"everyone",zh:"[pron.] 每人；所有人",em:"👨‍👩‍👧‍👦",ex:"Everyone is in the classroom now."},
+ {en:"start",zh:"[v.] 开始；着手",em:"🚦",ex:"Let's start our English class."},
+ {en:"conversation",zh:"[n.] 谈话；交谈",em:"💬",ex:"They have a short conversation."},
+ {en:"spell",zh:"[v.] 用字母拼；拼写",em:"🔤",ex:"Can you spell your name, please?"},
+ {en:"bell",zh:"[n.] 铃（声）；钟（声）",em:"🔔",ex:"The bell rings at eight o'clock."}
+],
+g7s2:[
+ {en:"bottle",zh:"[n.] 瓶子",em:"🍶",ex:"There is a bottle of water on the desk."},
+ {en:"eraser",zh:"[n.] 橡皮",em:"🧽",ex:"I need an eraser for my pencil."},
+ {en:"key",zh:"[n.] 钥匙；关键",em:"🔑",ex:"Where is my key?"},
+ {en:"thing",zh:"[n.] 东西；事情",em:"📦",ex:"Put your things away, please."},
+ {en:"need",zh:"[v. n.] 需要",em:"🙋",ex:"I need your help with this word."}
+],
+g7s3:[
+ {en:"fun",zh:"[n. adj.] 乐趣；快乐的；有趣的",em:"🎈",ex:"The farm is so much fun!"},
+ {en:"yard",zh:"[n.] 院子；园圃",em:"🏡",ex:"There are some ducks in the yard."},
+ {en:"carrot",zh:"[n.] 胡萝卜",em:"🥕",ex:"Rabbits love eating carrots."},
+ {en:"count",zh:"[v.] 数数",em:"🔢",ex:"Can you count from one to twenty?"},
+ {en:"another",zh:"[adj. pron.] 另一；又一（人或事物）",em:"➕",ex:"Would you like another apple?"},
+ {en:"else",zh:"[adv.] 其他的；别的",em:"❔",ex:"What else do you have in your bag?"},
+ {en:"circle",zh:"[n. v.] 圈出；圆形；圆圈",em:"⭕",ex:"Draw a circle on the paper."}
+],
+g7u1:[
+ {en:"full",zh:"[adj.] 完整的；满的",em:"📛",ex:"Please write your full name here."},
+ {en:"grade",zh:"[n.] 年级；等级",em:"🎓",ex:"I am in Grade Seven this year."},
+ {en:"classmate",zh:"[n.] 同班同学",em:"🧑‍🤝‍🧑",ex:"She is my new classmate."},
+ {en:"mistake",zh:"[n.] 错误；失误",em:"✏️",ex:"Don't be afraid of making mistakes."},
+ {en:"country",zh:"[n.] 国家",em:"🌍",ex:"China is a very big country."},
+ {en:"same",zh:"[adj.] 相同的",em:"🟰",ex:"We are in the same class."},
+ {en:"both",zh:"[adj. pron.] 两个；两个都",em:"👬",ex:"Both of them like music very much."},
+ {en:"band",zh:"[n.] 乐队",em:"🎺",ex:"Our school band plays very well."},
+ {en:"pot",zh:"[n.] 锅",em:"🍲",ex:"The hot pot is really delicious."},
+ {en:"tofu",zh:"[n.] 豆腐",em:"🧊",ex:"Mapo tofu is famous in China."},
+ {en:"guitar",zh:"[n.] 吉他",em:"🎸",ex:"He can play the guitar well."},
+ {en:"tennis",zh:"[n.] 网球运动",em:"🎾",ex:"Let's play tennis after school."},
+ {en:"page",zh:"[n.] 页面；（书刊或纸张）页",em:"📄",ex:"Open your book at page ten."},
+ {en:"even",zh:"[adv.] 甚至；连；愈加",em:"😲",ex:"Even young children can do it."},
+ {en:"would",zh:"[modal v.] （用于礼貌邀请）；将会",em:"🙏",ex:"Would you like some tea?"},
+ {en:"information",zh:"[n.] 信息；消息",em:"ℹ️",ex:"Here is some information about him."},
+ {en:"hobby",zh:"[n.] 业余爱好",em:"🎨",ex:"Reading books is my hobby."}
+],
+g7u2:[
+ {en:"mean",zh:"[v.] 意思是；打算",em:"💡",ex:"What does this word mean?"},
+ {en:"husband",zh:"[n.] 丈夫",em:"👨",ex:"Her husband is a doctor."},
+ {en:"bat",zh:"[n.] 球棒；球拍",em:"🏓",ex:"I have a new ping-pong bat."},
+ {en:"together",zh:"[adv.] 在一起；共同",em:"🤝",ex:"Let's sing the song together."},
+ {en:"spend",zh:"[v.] 花（时间、钱等）",em:"⏳",ex:"I spend an hour on my homework."},
+ {en:"really",zh:"[adv.] 非常；确实；真正地",em:"✨",ex:"You are really kind to me."},
+ {en:"member",zh:"[n.] 成员；会员",em:"🪪",ex:"He is a member of the art club."},
+ {en:"activity",zh:"[n.] 活动",em:"🎪",ex:"We have many activities at school."},
+ {en:"chess",zh:"[n.] 国际象棋",em:"♟️",ex:"My father plays chess very well."},
+ {en:"funny",zh:"[adj.] 好笑的；奇怪的",em:"😆",ex:"He often tells us funny stories."},
+ {en:"laugh",zh:"[v.] 笑；发笑",em:"😂",ex:"They laugh at the funny joke."},
+ {en:"different",zh:"[adj.] 不同的",em:"🔀",ex:"We have different hobbies."},
+ {en:"violin",zh:"[n.] 小提琴",em:"🎻",ex:"She plays the violin beautifully."},
+ {en:"hat",zh:"[n.] 帽子",em:"👒",ex:"Put on your hat. It is cold outside."},
+ {en:"knee",zh:"[n.] 膝；膝盖",em:"🦵",ex:"I hurt my knee when I played football."},
+ {en:"son",zh:"[n.] 儿子",em:"👦",ex:"Their son is seven years old."},
+ {en:"hike",zh:"[v. n.] 远足；徒步旅行",em:"🥾",ex:"We hike in the hills on Sundays."}
+],
+g7u3:[
+ {en:"hall",zh:"[n.] 礼堂；大厅",em:"🏛️",ex:"The school hall is very big and bright."},
+ {en:"dining hall",zh:"餐厅",em:"🍽️",ex:"We eat lunch in the dining hall."},
+ {en:"building",zh:"[n.] 建筑物；房子",em:"🏢",ex:"There is a tall building in our school."},
+ {en:"across",zh:"[adv. prep.] 在（……）对面；横过",em:"↔️",ex:"The bank is across from the school."},
+ {en:"centre",zh:"[n.] 中心；中央",em:"🎯",ex:"Please stand in the centre of the room."},
+ {en:"gym",zh:"[n.] 体育馆；健身房",em:"🏋️",ex:"We play basketball in the gym."},
+ {en:"field",zh:"[n.] 场地；田地",em:"🌾",ex:"The sports field is behind the gym."},
+ {en:"office",zh:"[n.] 办公室",em:"🏬",ex:"The teachers' office is on the second floor."},
+ {en:"large",zh:"[adj.] 大的；大号的",em:"🐘",ex:"Our school library is very large."},
+ {en:"special",zh:"[adj.] 特别的；特殊的",em:"⭐",ex:"Today is a special day for us."},
+ {en:"smart",zh:"[adj.] 智能的；聪明的",em:"🤖",ex:"The smart board in our classroom is new."},
+ {en:"important",zh:"[adj.] 重要的",em:"❗",ex:"Eating breakfast is very important."},
+ {en:"notice",zh:"[n. v.] 通知；注意到；意识到",em:"📋",ex:"Read the notice on the wall."},
+ {en:"locker",zh:"[n.] 有锁存物柜；寄物柜",em:"🗄️",ex:"My books are in my locker."},
+ {en:"corner",zh:"[n.] 角；墙角；街角",em:"📐",ex:"There is a big tree in the corner."},
+ {en:"screen",zh:"[n.] 屏幕；银幕",em:"🖥️",ex:"Look at the screen, please."},
+ {en:"modern",zh:"[adj.] 现代的；当代的",em:"🏙️",ex:"Our school is modern and beautiful."},
+ {en:"amazing",zh:"[adj.] 令人惊奇的；了不起的",em:"🤩",ex:"The magic show is amazing!"},
+ {en:"raise",zh:"[v.] 使升高；提高",em:"🚩",ex:"They raise the flag every Monday."},
+ {en:"flag",zh:"[n.] 旗；旗帜",em:"🏳️",ex:"The flag is red and very bright."},
+ {en:"most",zh:"[adj. pron. & adv.] 最多的；最大的",em:"🥇",ex:"Most students in our class like sports."},
+ {en:"seat",zh:"[n.] 座位",em:"💺",ex:"Please take your seat now."},
+ {en:"delicious",zh:"[adj.] 美味的；可口的",em:"😋",ex:"The noodles are really delicious."},
+ {en:"yours",zh:"[pron.] 你的；您的",em:"✉️",ex:"Is this pen yours or mine?"},
+ {en:"send",zh:"[v.] 发送；邮寄",em:"📤",ex:"I will send you an email tonight."},
+ {en:"similar",zh:"[adj.] 类似的；相像的",em:"🔗",ex:"Your schoolbag is similar to mine."},
+ {en:"sound",zh:"[v. n.] 听起来；声音；响声",em:"🔊",ex:"That sounds like a good idea."}
+],
+g7u4:[
+ {en:"biology",zh:"[n.] 生物学",em:"🧬",ex:"Biology is about living things."},
+ {en:"history",zh:"[n.] 历史；历史课",em:"📜",ex:"I like history class very much."},
+ {en:"boring",zh:"[adj.] 乏味的；无聊的",em:"😑",ex:"The film is a little boring."},
+ {en:"useful",zh:"[adj.] 有用的；有益的",em:"🛠️",ex:"This dictionary is very useful."},
+ {en:"exciting",zh:"[adj.] 令人激动的；使人兴奋的",em:"🎢",ex:"The football game is exciting."},
+ {en:"past",zh:"[n. adj. prep.] 过去；过去的；在……之后",em:"⏮️",ex:"We learn about the past in history class."},
+ {en:"number",zh:"[n.] 数字；号码",em:"🔟",ex:"What is your phone number?"},
+ {en:"reason",zh:"[n.] 原因；理由",em:"❓",ex:"Can you tell me the reason?"},
+ {en:"remember",zh:"[v.] 记住；记起",em:"🧠",ex:"I remember his name very well."},
+ {en:"as",zh:"[prep. conj.] 如同；作为；当……时",em:"🎭",ex:"She works as a nurse in a hospital."},
+ {en:"AM",zh:"[abbr.] 上午",em:"🌅",ex:"Our class starts at 8:00 AM."},
+ {en:"PM",zh:"[abbr.] 下午；午后",em:"🌇",ex:"We go home at 5:00 PM."},
+ {en:"excellent",zh:"[adj.] 优秀的；极好的",em:"🏆",ex:"Your English is excellent!"},
+ {en:"instrument",zh:"[n.] 乐器；器械；工具",em:"🎻",ex:"Can you play a musical instrument?"},
+ {en:"singer",zh:"[n.] 歌手",em:"🎤",ex:"She wants to be a singer one day."},
+ {en:"future",zh:"[n.] 将来；未来",em:"🔮",ex:"In the future, I will be a teacher."},
+ {en:"term",zh:"[n.] 学期",em:"📅",ex:"This term we have some new subjects."},
+ {en:"problem",zh:"[n.] 难题；困难",em:"🧩",ex:"This maths problem is quite hard."},
+ {en:"magic",zh:"[n. adj.] 魔法；魔术；有魔力的",em:"🪄",ex:"The magic show is wonderful."},
+ {en:"life",zh:"[n.] 生活；生命",em:"🌱",ex:"I really love my school life."},
+ {en:"scientist",zh:"[n.] 科学家",em:"🔬",ex:"The scientist studies small insects."}
+],
+g7u5:[
+ {en:"club",zh:"[n.] 俱乐部；社团",em:"🏫",ex:"I want to join the art club."},
+ {en:"join",zh:"[v.] 参加；加入",em:"✋",ex:"Come and join us after class!"},
+ {en:"choose",zh:"[v.] 选择；挑选",em:"👉",ex:"You can choose any club you like."},
+ {en:"drama",zh:"[n.] 戏剧；戏剧表演",em:"🎭",ex:"We will act in a short drama."},
+ {en:"feeling",zh:"[n.] 感觉；情感",em:"💗",ex:"Tell me about your feelings."},
+ {en:"news",zh:"[n.] 消息；新闻",em:"📰",ex:"My grandpa watches the news every evening."},
+ {en:"musical",zh:"[adj.] 音乐的；有音乐天赋的",em:"🎼",ex:"She is very musical and sings well."},
+ {en:"exactly",zh:"[adv.] 正是如此；准确地",em:"✅",ex:"That is exactly right!"},
+ {en:"ability",zh:"[n.] 能力；才能",em:"💪",ex:"He has the ability to sing very well."},
+ {en:"paint",zh:"[v. n.] 用颜料画；油漆；涂料",em:"🖌️",ex:"I like to paint pictures of nature."},
+ {en:"climb",zh:"[v.] 攀登；爬",em:"🧗",ex:"We climb the hill together every spring."},
+ {en:"act",zh:"[v. n.] 扮演；行动；（戏剧）一幕",em:"🎬",ex:"She will act in the school play."},
+ {en:"nature",zh:"[n.] 自然界；大自然",em:"🌿",ex:"We should love and protect nature."},
+ {en:"beef",zh:"[n.] 牛肉",em:"🥩",ex:"Beef noodles are my favourite food."},
+ {en:"soon",zh:"[adv.] 不久；很快",em:"⏩",ex:"See you soon, my friend!"},
+ {en:"than",zh:"[prep. conj.] （引出比较对象）比",em:"⚖️",ex:"He is much taller than me."},
+ {en:"mind",zh:"[n.] 头脑；心思",em:"🧠",ex:"Please keep this rule in your mind."},
+ {en:"fall",zh:"[v. n. & n.] 进入；掉落；跌倒；（美式）秋天",em:"🍂",ex:"Leaves fall from the trees in autumn."},
+ {en:"collect",zh:"[v.] 收集；采集",em:"📥",ex:"I like to collect stamps from other countries."},
+ {en:"insect",zh:"[n.] 昆虫",em:"🐞",ex:"The ladybird is a small insect."},
+ {en:"discover",zh:"[v.] 发现；发觉",em:"🔍",ex:"We discover new things in every class."}
+],
+g7u6:[
+ {en:"quarter",zh:"[n.] 一刻钟；四等份之一",em:"🕒",ex:"It is a quarter past seven now."},
+ {en:"shower",zh:"[n. v.] 淋浴；淋浴器；阵雨",em:"🚿",ex:"I take a shower every morning."},
+ {en:"brush",zh:"[v. n.] （用刷子）刷；刷子；画笔",em:"🪥",ex:"Brush your teeth twice a day."},
+ {en:"tooth",zh:"[n.] 牙齿",em:"🦷",ex:"I have a bad tooth, so I see the dentist."},
+ {en:"duty",zh:"[n.] 值班；职责",em:"🧹",ex:"I am on duty today."},
+ {en:"usually",zh:"[adv.] 通常地；一般地",em:"🔁",ex:"I usually get up at six thirty."},
+ {en:"reporter",zh:"[n.] 记者",em:"🎙️",ex:"The reporter asks many questions."},
+ {en:"around",zh:"[adv.] 环绕；到处",em:"🔄",ex:"Let me show you around our school."},
+ {en:"rise",zh:"[v. n.] 起床；升起；增长",em:"🌄",ex:"The sun rises in the east every day."},
+ {en:"stay",zh:"[v.] 停留；待",em:"🛋️",ex:"I stay at home and read on Sundays."},
+ {en:"while",zh:"[n. conj.] 一段时间；当……的时候",em:"⏱️",ex:"Please wait a while for me."},
+ {en:"weekend",zh:"[n.] 周末",em:"🎉",ex:"What do you usually do at the weekend?"},
+ {en:"daily",zh:"[adj.] 每日的；日常的",em:"📆",ex:"This is a report about my daily life."},
+ {en:"only",zh:"[adv.] 只；仅",em:"1️⃣",ex:"I have only one younger brother."},
+ {en:"break",zh:"[n. v.] 休息；间断；打破",em:"☕",ex:"We have a short break at ten o'clock."},
+ {en:"finish",zh:"[v.] 结束；完成",em:"🏁",ex:"I finish my homework at eight in the evening."},
+ {en:"already",zh:"[adv.] 已经；早已",em:"✔️",ex:"He is already at school this morning."},
+ {en:"dark",zh:"[adj.] 昏暗的；深色的",em:"🌑",ex:"It gets dark early in winter."},
+ {en:"outside",zh:"[adv. & adj.] 在（……）外面",em:"🚪",ex:"Let's go outside and play football."},
+ {en:"part",zh:"[n.] 部分",em:"🧩",ex:"This is an important part of the plan."},
+ {en:"everyday",zh:"[adj.] 日常的；每天用的",em:"🗓️",ex:"These are my everyday clothes."},
+ {en:"prepare",zh:"[v.] 把……预备好；准备",em:"📝",ex:"We are preparing for the English test."}
+],
+g7u7:[
+ {en:"celebrate",zh:"[v.] 庆祝；庆贺",em:"🎊",ex:"We celebrate the New Year with our family."},
+ {en:"surprise",zh:"[n. v.] 惊奇；惊讶；使感到意外",em:"🎁",ex:"What a nice surprise!"},
+ {en:"something",zh:"[pron.] 某事；某物",em:"🎈",ex:"I want something to eat now."},
+ {en:"sale",zh:"[n.] 出售；销售",em:"🏷️",ex:"These shoes are on sale today."},
+ {en:"yogurt",zh:"[n.] 酸奶",em:"🥛",ex:"I drink a glass of yogurt every day."},
+ {en:"total",zh:"[n. adj.] 总数；合计；总的",em:"🧮",ex:"What is the total price of these books?"},
+ {en:"price",zh:"[n.] 价格",em:"💰",ex:"The price of this bag is too high."},
+ {en:"balloon",zh:"[n.] 气球",em:"🎈",ex:"The red balloon is flying in the sky."},
+ {en:"chocolate",zh:"[n.] 巧克力",em:"🍫",ex:"I love chocolate cake very much."},
+ {en:"pizza",zh:"[n.] 比萨饼",em:"🍕",ex:"Let's eat pizza for dinner tonight."},
+ {en:"list",zh:"[n. v.] 名单；清单；列清单",em:"📃",ex:"Here is our shopping list for the party."},
+ {en:"own",zh:"[adj. pron.] 自己的；本人的",em:"🏠",ex:"She has her own bedroom now."},
+ {en:"example",zh:"[n.] 例子；范例",em:"📌",ex:"This is a good example for us."}
+],
+};
 var ALL=[];
+var BOOK_ICONS={"基础":"🌈","二上":"📘","七上":"📗"};
 THEMES.forEach(function(t){
   WORDS[t.id].forEach(function(w){
     ALL.push({id:t.id+"-"+w.en,theme:t.id,themeName:t.name,en:w.en,zh:w.zh,em:w.em,ex:w.ex});
@@ -649,11 +849,33 @@ function renderHome(){
 }
 
 /* ================= 单词卡片 ================= */
-var curTheme="animals",curIndex=0;
+var curTheme="animals",curIndex=0,curBook="基础";
 function themeWords(){return ALL.filter(function(w){return w.theme===curTheme;});}
+function bookOf(t){return t.group||"基础";}
+function renderBookTabs(){
+  var box=$("bookTabs");if(!box)return;box.innerHTML="";
+  var groups=[];
+  THEMES.forEach(function(t){var g=bookOf(t);if(groups.indexOf(g)<0)groups.push(g);});
+  var LABELS={"基础":"🌈 启蒙基础","二上":"📘 二年级上册","七上":"📗 七年级上册"};
+  groups.forEach(function(g){
+    var n=THEMES.filter(function(t){return bookOf(t)===g;})
+      .reduce(function(s,t){return s+(WORDS[t.id]||[]).length;},0);
+    var b=document.createElement("button");
+    b.className=g===curBook?"active":"";
+    b.innerHTML=(LABELS[g]||g)+" · "+n+"词";
+    b.onclick=function(){
+      curBook=g;
+      var inBook=THEMES.filter(function(t){return bookOf(t)===g;});
+      var cur=THEMES.filter(function(t){return t.id===curTheme;})[0];
+      if(!cur||bookOf(cur)!==g)curTheme=inBook[0].id;
+      curIndex=0;renderBookTabs();renderThemeTabs();renderWordChips();renderFlash();
+    };
+    box.appendChild(b);
+  });
+}
 function renderThemeTabs(){
   var box=$("themeTabs");box.innerHTML="";
-  THEMES.forEach(function(t){
+  THEMES.filter(function(t){return bookOf(t)===curBook;}).forEach(function(t){
     var b=document.createElement("button");
     b.className=t.id===curTheme?"active":"";
     b.innerHTML=t.emoji+" "+t.name;
@@ -709,13 +931,31 @@ function renderSpellPick(){
   all.innerHTML="🎯 全部单词（随机）";
   all.onclick=function(){startSpell(null);};
   box.appendChild(all);
-  THEMES.forEach(function(t){
+  var groups=[];
+  THEMES.forEach(function(t){var g=bookOf(t);if(groups.indexOf(g)<0)groups.push(g);});
+  groups.forEach(function(g){
     var b=document.createElement("button");
     b.className="btn";
-    b.innerHTML=t.emoji+" "+t.name;
-    b.onclick=function(){startSpell(t.id);};
+    b.innerHTML=(BOOK_ICONS[g]||"📚")+" 整册 "+g;
+    b.onclick=function(){startSpellBook(g);};
     box.appendChild(b);
   });
+  groups.forEach(function(g){
+    THEMES.filter(function(t){return bookOf(t)===g;}).forEach(function(t){
+      var b=document.createElement("button");
+      b.className="btn";
+      b.innerHTML=t.emoji+" "+t.name;
+      b.onclick=function(){startSpell(t.id);};
+      box.appendChild(b);
+    });
+  });
+}
+function startSpellBook(book){
+  var ids=THEMES.filter(function(t){return bookOf(t)===book;}).map(function(t){return t.id;});
+  var pool=ALL.filter(function(w){return ids.indexOf(w.theme)>=0;});
+  spellQueue=shuffle(pool.slice()).slice(0,10);
+  spellPos=0;spellRoundRight=0;
+  renderSpellCard();
 }
 function startSpell(themeId){
   var pool=themeId?ALL.filter(function(w){return w.theme===themeId;}):ALL.slice();
@@ -937,6 +1177,7 @@ function shuffleDaily(){
 
 /* ================= 初始化 ================= */
 renderHome();
+renderBookTabs();
 renderThemeTabs();
 renderWordChips();
 renderFlash();
